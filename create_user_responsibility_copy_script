@@ -1,0 +1,33 @@
+~~ API to create add responsibility command referencing another user
+SELECT distinct fu.email_address,
+'Username:'|| fu.user_name "User_name",
+frt.responsibility_name "Responsibility Name",
+furg.start_date         "Start Date",
+furg.end_date           "End Date",
+fr.responsibility_key   "Responsibility Key",
+fa.application_short_name "Application Short Name",
+fsg.security_group_key,
+furg.description,
+'exec fnd_user_pkg.addresp ('''||fu.USER_NAME||''','''||fa.application_short_name||''','''||fr.responsibility_key||''','''||fsg.security_group_key||''',''ORASUP-311931'',SYSDATE,NULL);' "ERP_RESP_ADD"
+FROM
+apps.fnd_user_resp_groups_direct furg,
+apps.fnd_user            fu,
+apps.fnd_responsibility_tl frt,
+apps.fnd_responsibility  fr,
+apps.fnd_application_tl  fat,
+apps.fnd_application     fa,
+apps.fnd_security_groups fsg
+WHERE
+furg.user_id = fu.user_id
+AND furg.responsibility_id = frt.responsibility_id
+AND fr.responsibility_id = frt.responsibility_id
+AND fa.application_id = fat.application_id
+AND fr.application_id = fat.application_id
+AND frt.language = USERENV ('LANG')
+AND UPPER (fu.user_name) = 'USER_NAME'
+AND furg.end_date is NULL
+order by 1;
+
+~~ Sample Command:
+exec fnd_user_pkg.addresp ('USER_NAME','PO','PO_REQUESTER_ALL_EXPD','STANDARD','ORASUP-333546',SYSDATE,NULL);
+Update the username and description before running the select statement.
