@@ -1,2 +1,2 @@
-# OracleEBSPerf
-Queries Relates to Performance Tuning of Concurrent Programs
+# OracleEBSQueries
+Queries for Apps DBA profile practitioners.....
