@@ -1,5 +1,5 @@
-Check the Running Concurrent request status 
-However, you can add more columns from gv$session/fnd_concrruent_processes tables as per your requirement
+~~ Check the Running Concurrent request status 
+~~ However, you can add more columns from gv$session/fnd_concrruent_processes tables as per your requirement
 
 SELECT distinct a.request_id,d.sid,d.serial#, d.inst_id, d.osuser,d.process, d.sql_id,d.status
 FROM apps.fnd_concurrent_requests a,
